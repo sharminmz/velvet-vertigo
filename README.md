@@ -6,6 +6,8 @@
 
 ▶ **Walk it:** https://sharminmz.github.io/velvet-vertigo/
 
+🎬 **Watch the video:** https://youtu.be/bCvAoaXuIKQ
+
 Strange things stand along the hall — a column that twists, an eye that follows you, rings that hold each other. Touch one and it shatters into gold dust that spills across your screen and settles into your score. Turn back, and the hall will not be quite the same.
 
 ## What it is

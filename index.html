@@ -39,7 +39,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 <div id="stick"></div><div id="knob"></div>
 <canvas id="fx"></canvas><div id="score">FOUND <b id="sc">0</b></div><div id="bar"><button id="bh" title="Help (H)">?</button><button id="bs" title="Sound (M)">♪</button><button id="bf" title="Fullscreen (F)"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/></svg></button></div>
 <div id="hint"><span class="k">WASD: walk · Q/E or ←/→: turn · R/F: look up/down · mouse: look · Shift: hurry · M: sound · F: fullscreen · H: this help</span><span class="t">pad: forward/back, left/right turns · drag the right side: look around<br>top right: ? help · ♪ sound · fullscreen</span></div>
-<div id="intro"><h1>VELVET VERTIGO</h1><p>The curtains do not end. Strange things stand along the hall — statues without faces, chairs that wait, small lights on thin stems. Touch them and they are gone. Turn back, and the hall will not be quite the same.</p><button id="go">ENTER</button><p style="opacity:.4;font-size:11px">headphones recommended · one HTML file · no images</p></div>
+<div id="intro"><h1>VELVET VERTIGO</h1><p>The curtains do not end. Strange things stand along the hall — a column that twists, an eye that follows you, rings that hold each other. Touch one and it shatters into gold dust. Turn back, and the hall will not be quite the same.</p><button id="go">ENTER</button><p style="opacity:.4;font-size:11px">headphones recommended · one HTML file · no images</p></div>
 <div id="err">WebGL 2 is not available in this browser.</div>
 
 <script>
@@ -929,11 +929,11 @@ function spawnBurst(text,wx,wy,wz,hgt){
   let st=proj3(wx,.55,wz);
   let sx=st?st[0]:W*.5,sy=st?st[1]:H*.82;
   sx=Math.max(W*.25,Math.min(W*.75,sx));sy=Math.max(H*.45,Math.min(H*.88,sy));
-  const sc=(u*.062)/fs, cxT=W*.5, cyT=H*.74, floorY=Math.min(H*.93,Math.max(sy+u*.12,H*.8));
+  const sc=(u*.078)/fs, cxT=W*.5, cyT=H*.74, floorY=Math.min(H*.93,Math.max(sy+u*.12,H*.8));
   const ps=pts.map(q=>({x:sx+(Math.random()-.5)*u*.05,y:sy+(Math.random()-.5)*u*.1,
     vx:(Math.random()-.5)*u*.9,vy:-Math.random()*u*.55,
     tx:cxT+q[0]*sc,ty:cyT+q[1]*sc,ph:Math.random()*6.283,sz:.55+Math.random()*.55,dl:Math.random()*.25,gone:false}));
-  bursts.push({t:0,ps,floorY});
+  bursts.push({t:0,ps,floorY,rs:Math.max(1,u/500)});
 }
 function fxUpdate(dt){
   fxg.setTransform(1,0,0,1,0,0);fxg.clearRect(0,0,fxc.width,fxc.height);
@@ -951,7 +951,7 @@ function fxUpdate(dt){
       }else{
         const kk=Math.min(1,dt*6);q.x+=(q.tx-q.x)*kk;q.y+=(q.ty+Math.sin(T*7+q.ph)*.5-q.y)*kk;
       }
-      const tw=.65+.35*Math.sin(T*16+q.ph),r=q.sz*(.9+.2*tw);
+      const tw=.65+.35*Math.sin(T*16+q.ph),r=q.sz*b.rs*(.9+.2*tw);
       fxg.globalAlpha=Math.min(1,fade*(.55+.45*tw));
       fxg.fillStyle='rgb(255,'+(190+((tw*50)|0))+',70)';
       fxg.beginPath();fxg.arc(q.x,q.y,r,0,6.283);fxg.fill();
